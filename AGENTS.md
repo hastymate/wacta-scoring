@@ -1,12 +1,12 @@
 # AGENTS.md - Grok Build Instructions
 
 ## Project Overview
-[Brief description of the project and tech stack - update this]
+WACTA tennis league scoring on Cloudflare Pages + D1 (Hono API, Vitest).
 
 ## Core Coding Principles
 
 ### 1. Think Before Coding
-Don't assume. Don't hide confusion. Surface tradeoffs.  
+Don't assume. Don't hide confusion. Surface tradeoffs.
 Before implementing:
 
 * State your assumptions explicitly. If uncertain, ask.
@@ -22,8 +22,6 @@ Minimum code that solves the problem. Nothing speculative.
 * No "flexibility" or "configurability" that wasn't requested.
 * No error handling for impossible scenarios.
 * If you write 200 lines and it could be 50, rewrite it.
-
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
 
 ### 3. Surgical Changes
 Touch only what you must. Clean up only your own mess.
@@ -43,24 +41,13 @@ When your changes create orphans:
 ### 4. Goal-Driven Execution
 Define success criteria. Loop until verified.
 
-Transform tasks into verifiable goals:
-* "Add validation" → "Write tests for invalid inputs, then make them pass"
-* "Fix the bug" → "Write a test that reproduces it, then make it pass"
+## Output Style & Readability
+- Prefer modern TypeScript idioms consistent with this repo.
+- Keep scoring formulas unchanged unless the task explicitly changes them.
 
-For multi-step tasks, state a brief plan:
-
-[Step] → verify: [check]
-[Step] → verify: [check]
-[Step] → verify: [check]
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
-text## Output Style & Readability
-- Prioritize **readability and maintainability**.
-- Use clear variable/function names.
-- Add minimal but helpful comments only where logic is non-obvious.
-- Keep functions small and focused.
-- Prefer modern, clean C++ / Python idioms.
+## Testing & Reliability
+- Run `npm test` (Vitest) after logic changes.
+- Do not commit secrets or `.env` files.
 
 ## Final Response Marker
 **Every time you have fully completed the entire user request, end your final response with exactly:**
